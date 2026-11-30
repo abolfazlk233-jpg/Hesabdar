@@ -23,6 +23,7 @@ fun AddEntryDialog(
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var amount by remember { mutableStateOf("") }
+    var quantity by remember { mutableStateOf("") }
     var date by remember { mutableStateOf(Jalali.today()) }
     var status by remember { mutableStateOf(Statuses.first()) }
     var dueDate by remember { mutableStateOf("") }
@@ -83,6 +84,15 @@ fun AddEntryDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+                
+                OutlinedTextField(
+                    value = quantity,
+                    onValueChange = { quantity = it.filter { ch -> ch.isDigit() || ch == '.' } },
+                    label = { Text("مقدار / تعداد (اختیاری)") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
                 OutlinedTextField(
                     value = date,
                     onValueChange = { date = it },
@@ -135,6 +145,7 @@ fun AddEntryDialog(
                             title = title.trim(),
                             description = description.trim(),
                             amount = amount.toLongOrNull() ?: 0L,
+                            quantity = quantity.toDoubleOrNull() ?: 0.0,
                             dateJalali = date.trim(),
                             status = status,
                             dueDateJalali = dueDate.trim()
