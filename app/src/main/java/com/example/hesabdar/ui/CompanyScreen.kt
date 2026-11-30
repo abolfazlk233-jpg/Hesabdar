@@ -160,6 +160,7 @@ private fun EntryCard(e: AccountingEntry, onDelete: () -> Unit) {
                 Spacer(Modifier.height(4.dp))
                 Text(e.title, fontWeight = FontWeight.Bold)
                 if (e.description.isNotBlank()) Text(e.description, fontSize = 13.sp)
+                if (e.quantity > 0.0) Text("مقدار: ${e.quantity}", fontSize = 13.sp, color = Color.DarkGray)
                 Text("تاریخ: ${e.dateJalali}", fontSize = 12.sp)
                 if (e.dueDateJalali.isNotBlank()) Text("سررسید: ${e.dueDateJalali}", fontSize = 12.sp)
                 Text(
