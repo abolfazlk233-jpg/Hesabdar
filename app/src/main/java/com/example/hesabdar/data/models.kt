@@ -29,6 +29,7 @@ data class AccountingEntry(
     val title: String,
     val description: String = "",
     val amount: Long = 0,
+    val quantity: Double = 0.0,
     val dateJalali: String,
     val status: String = "تسویه‌شده",
     val dueDateJalali: String = ""
